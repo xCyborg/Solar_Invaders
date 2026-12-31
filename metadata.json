@@ -1,0 +1,6 @@
+{
+  "name": "Solar Invaders — Unity 2D Project",
+  "description": "A warm-toned retro pixel-art Space Invaders Unity 2D project with a playable browser preview and one-click project download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
