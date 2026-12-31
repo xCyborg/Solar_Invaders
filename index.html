@@ -12,10 +12,225 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button class="brand" data-tab="play" type="button">Solar Invaders</button>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-link active" data-tab="play" type="button">Preview</button>
+          <button class="nav-link" data-tab="files" type="button">Unity Files</button>
+          <button class="nav-link" data-tab="sprites" type="button">Sprites</button>
+          <button class="nav-link" data-tab="setup" type="button">Setup</button>
+        </nav>
+        <button id="download-zip" class="btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span id="download-label">Download Zip</span>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <button class="nav-link active" data-tab="play" type="button">Preview</button>
+        <button class="nav-link" data-tab="files" type="button">Unity Files</button>
+        <button class="nav-link" data-tab="sprites" type="button">Sprites</button>
+        <button class="nav-link" data-tab="setup" type="button">Setup</button>
+      </nav>
+    </header>
+
+    <main class="container main">
+      <section class="intro">
+        <h1>Warm retro pixel-art Space Invaders for Unity 2D</h1>
+        <p>
+          Complete <code>UnityProject/</code> with power-ups, screen shake, pixel particles, switchable warm palettes, CRT scanlines, ScriptableObject configs, and mobile touch controls.
+        </p>
+      </section>
+
+      <!-- Play Preview Tab -->
+      <section id="tab-play" class="tab-panel active">
+        <div class="play-layout">
+          <div class="game-column">
+            <div class="hud">
+              <div class="hud-stats">
+                <span><small>Score</small> <strong id="hud-score">00000</strong></span>
+                <span><small>High</small> <strong id="hud-high" class="gold">00000</strong></span>
+                <span><small>Wave</small> <strong id="hud-wave" class="tangerine">1</strong></span>
+                <span><small>Lives</small> <strong id="hud-lives">3</strong></span>
+                <span id="hud-rapid" class="gold" hidden>Rapid 7s</span>
+              </div>
+              <div class="hud-actions">
+                <button id="btn-settings" class="btn-ghost" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+                  Settings
+                </button>
+                <button id="btn-pause" class="btn-ghost" type="button" hidden>
+                  <svg id="icon-pause" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                  <span id="label-pause">Pause</span>
+                </button>
+                <button id="btn-restart" class="btn-ghost" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  Restart
+                </button>
+                <button id="btn-mute" class="btn-ghost btn-icon" type="button" aria-label="Toggle audio">
+                  <svg id="icon-sound" class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="settings-bar" class="settings-bar" hidden>
+              <div class="settings-fields">
+                <div class="setting-group">
+                  <span class="setting-label">Palette</span>
+                  <div id="palette-buttons" class="segmented"></div>
+                </div>
+                <div class="setting-group">
+                  <span class="setting-label">Difficulty</span>
+                  <div class="segmented" id="difficulty-buttons">
+                    <button type="button" data-diff="easy">Easy</button>
+                    <button type="button" data-diff="normal" class="active">Normal</button>
+                    <button type="button" data-diff="hard">Hard</button>
+                  </div>
+                </div>
+                <button id="btn-scanlines" class="btn-ghost active-outline" type="button">CRT Scanlines: On</button>
+                <label class="volume-label">
+                  Volume
+                  <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" />
+                </label>
+              </div>
+              <button id="btn-close-settings" class="btn-close" type="button" aria-label="Close settings">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="game-canvas" width="640" height="440" class="pixelated"></canvas>
+
+              <div id="overlay-title" class="overlay">
+                <div class="overlay-copy">
+                  <h2 class="gold">Solar Invaders</h2>
+                  <p id="title-meta">Sunset palette · Normal mode · Screen shake, hit particles, and power-ups active.</p>
+                </div>
+                <button id="btn-start" class="btn-primary btn-lg" type="button">Start Game</button>
+                <span class="hint">A/D or Arrows to move · Space to fire · Tab palette · C scanlines</span>
+              </div>
+
+              <div id="overlay-paused" class="overlay" hidden>
+                <h2>Paused</h2>
+                <p id="paused-meta" class="hint-light">Sunset · Normal · Scanlines On</p>
+                <button id="btn-resume" class="btn-primary btn-lg" type="button">Resume Game</button>
+              </div>
+
+              <div id="overlay-wave" class="overlay overlay-soft" hidden>
+                <h2 id="wave-title" class="gold">Wave 1 Cleared</h2>
+                <p class="cream">Next formation incoming...</p>
+              </div>
+
+              <div id="overlay-gameover" class="overlay overlay-strong" hidden>
+                <div class="overlay-copy">
+                  <h2 class="coral">Game Over</h2>
+                  <p id="gameover-meta" class="mono cream">Final Score 00000 · Wave 1</p>
+                </div>
+                <button id="btn-play-again" class="btn-primary btn-lg" type="button">Play Again</button>
+              </div>
+            </div>
+
+            <div class="touch-controls">
+              <div class="touch-group">
+                <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">
+                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">
+                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <span class="desktop-hint">Esc/P pause · Tab palette · C scanlines · M mute</span>
+              <button id="touch-fire" class="touch-btn touch-fire" type="button">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
+                Fire
+              </button>
+            </div>
+          </div>
+
+          <aside class="card side-card">
+            <div class="side-intro">
+              <h2>Included in UnityProject/</h2>
+              <p class="muted-p">
+                Push this repository to GitHub or download the ZIP, then open the <code>UnityProject</code> folder in Unity Hub.
+              </p>
+            </div>
+            <dl class="spec-list">
+              <div><dt>Engine target</dt><dd class="mono">Unity 2022.3 / 6</dd></div>
+              <div><dt>C# scripts</dt><dd class="mono">12 flat + 2 editor</dd></div>
+              <div><dt>Configs</dt><dd>Palette &amp; Wave SOs</dd></div>
+              <div><dt>Sprite assets</dt><dd class="mono">15 crisp PNGs</dd></div>
+              <div><dt>Power-ups</dt><dd>Rapid · Shield · Life</dd></div>
+              <div><dt>Settings</dt><dd>Audio · Difficulty · CRT</dd></div>
+            </dl>
+            <div class="side-actions">
+              <button class="btn-ghost" data-tab="files" type="button">Browse Unity Files</button>
+              <button class="btn-ghost" data-tab="setup" type="button">Setup Instructions</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Unity Files Tab -->
+      <section id="tab-files" class="tab-panel">
+        <div class="files-layout">
+          <aside class="card file-tree-card">
+            <div class="file-tree-head">
+              <span>UnityProject/</span>
+              <span id="file-count" class="mono muted-text">0 files</span>
+            </div>
+            <div id="file-tree" class="file-tree"></div>
+          </aside>
+          <div class="card file-viewer-card">
+            <div class="file-viewer-head">
+              <span id="viewer-path" class="mono truncate">Select a file</span>
+              <button id="btn-copy-file" class="btn-ghost" type="button" hidden>
+                <svg id="icon-copy" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="label-copy">Copy</span>
+              </button>
+            </div>
+            <div id="viewer-body" class="file-viewer-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sprites Tab -->
+      <section id="tab-sprites" class="tab-panel">
+        <div class="sprites-toolbar">
+          <p class="muted-p">Preview all 15 crisp pixel-art sprites across each warm palette.</p>
+          <div id="sprite-palette-buttons" class="segmented"></div>
+        </div>
+        <div id="sprite-grid" class="sprite-grid"></div>
+        <div class="swatches-section">
+          <h2 id="swatch-title">Sunset Palette</h2>
+          <div id="swatch-grid" class="swatch-grid"></div>
+        </div>
+      </section>
+
+      <!-- Setup Tab -->
+      <section id="tab-setup" class="tab-panel">
+        <div class="setup-grid">
+          <article class="card setup-card">
+            <span class="step-num mono gold">01</span>
+            <h2>Clone or Download</h2>
+            <p class="muted-p">Clone this GitHub repository locally, or click Download Zip above and extract it.</p>
+          </article>
+          <article class="card setup-card">
+            <span class="step-num mono gold">02</span>
+            <h2>Open in Unity Hub</h2>
+            <p class="muted-p">In Unity Hub, choose Add project from disk and select <code>UnityProject</code>. All 15 PNG sprites auto-import with Point filtering.</p>
+          </article>
+          <article class="card setup-card">
+            <span class="step-num mono gold">03</span>
+            <h2>Build the Scene</h2>
+            <p class="muted-p">Click <strong>Solar Invaders &gt; Build Playable Scene</strong> to generate the <code>PaletteConfig</code> and <code>WaveConfig</code> assets, CRT scanlines, power-ups, and scene, then press Play.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
   </body>
 </html>
-
